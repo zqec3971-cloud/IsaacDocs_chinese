@@ -12,11 +12,11 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout the repository
-              uses: actions/checkout@v2
+              uses: actions/checkout@v4
             - name: Install Node.js
               uses: actions/setup-node@v1
               with:
-                  node-version: 16.x
+                  node-version: 26.x
             - name: Install dependencies
               run: npm install @actions/core
               
@@ -28,14 +28,14 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout the repository
-              uses: actions/checkout@v2
+              uses: actions/checkout@v4
               with:
                   fetch-depth: 0
             - name: Install Python
-              uses: actions/setup-python@v2
+              uses: actions/setup-python@v4
               with:
                   python-version: 3.x
-            - uses: oleksiyrudenko/gha-git-credentials@v2-latest
+            - uses: oleksiyrudenko/gha-git-credentials@v4-latest
               with:
                   token: '${{ secrets.GITHUB_TOKEN }}'
 
@@ -56,7 +56,7 @@ jobs:
                    
             - name: Checkout AB+ Repo
               if:   github.event_name == 'push' && github.ref == 'refs/heads/ab_plus'
-              uses: actions/checkout@v2
+              uses: actions/checkout@v4
               with:
                   fetch-depth: 0
                   ref: ab_plus
@@ -68,7 +68,7 @@ jobs:
 
             - name: Copy old ab+ docs and index.html
               if:   github.event_name == 'push' && github.ref == 'refs/heads/old_docs'
-              uses: andstor/copycat-action@v3
+              uses: andstor/copycat-action@v4
               with:
                   personal_token: ${{ secrets.PERSONAL_TOKEN }}
                   src_path: /.
