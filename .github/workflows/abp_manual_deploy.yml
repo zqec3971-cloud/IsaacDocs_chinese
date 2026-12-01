@@ -8,14 +8,14 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout the repository
-              uses: actions/checkout@v2
+              uses: actions/checkout@v4
               with:
                   fetch-depth: 0
             - name: Install Python
-              uses: actions/setup-python@v2
+              uses: actions/setup-python@v4
               with:
                   python-version: 3.x
-            - uses: oleksiyrudenko/gha-git-credentials@v2-latest
+            - uses: oleksiyrudenko/gha-git-credentials@v4-latest
               with:
                   token: '${{ secrets.GITHUB_TOKEN }}'
 
@@ -28,7 +28,7 @@ jobs:
                    pip install mkdocs-git-revision-date-localized-plugin
                    
             - name: Checkout AB+ Repo
-              uses: actions/checkout@v2
+              uses: actions/checkout@v4
               with:
                   fetch-depth: 0
                   ref: ab_plus
