@@ -318,7 +318,7 @@ markdown_extensions:
   - pymdownx.details
   - pymdownx.emoji:
       emoji_index: !!python/name:materialx.extensions.emoji.twemoji
-      emoji_generator: !!python/name:materialx.extension.emoji.to_svg
+      emoji_generator: !!python/name:materialx.extensions.emoji.to_svg
   - pymdownx.tabbed:
       alternate_style: true
   - attr_list
